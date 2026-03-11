@@ -1,0 +1,70 @@
+<div class="page-header">
+  <div>
+    <h2>Entrevistas</h2>
+    <p>Agenda e histórico de entrevistas</p>
+  </div>
+</div>
+
+<div class="sections">
+  <!-- Próximas -->
+  <div>
+    <h3 class="section-title">
+      <span class="material-icons">upcoming</span> Próximas ({{ proximas.length }})
+    </h3>
+    <div class="entrevista-list">
+      <div class="card entrevista-card" *ngFor="let e of proximas">
+        <div class="e-date">
+          <span class="e-day">{{ e.dataHora | date:'dd' }}</span>
+          <span class="e-month">{{ e.dataHora | date:'MMM' | uppercase }}</span>
+        </div>
+        <div class="e-body">
+          <div class="e-header">
+            <div class="avatar-sm">{{ initials(e.candidatoNome || '') }}</div>
+            <div>
+              <span class="e-name">{{ e.candidatoNome }}</span>
+              <span class="e-role">{{ e.vagaTitulo }}</span>
+            </div>
+          </div>
+          <div class="e-meta">
+            <span class="meta-item"><span class="material-icons">schedule</span>{{ formatDate(e.dataHora) }}</span>
+            <span class="meta-item"><span class="material-icons">person</span>{{ e.entrevistadorNome }}</span>
+            <span class="badge" [ngClass]="'badge-' + tipoColors[e.tipo!]">{{ tipoLabels[e.tipo!] }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="!proximas.length">
+        <span class="material-icons">event_busy</span>
+        <p>Nenhuma entrevista agendada</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Realizadas -->
+  <div style="margin-top: 32px">
+    <h3 class="section-title">
+      <span class="material-icons">check_circle</span> Realizadas ({{ realizadas.length }})
+    </h3>
+    <div class="entrevista-list">
+      <div class="card entrevista-card realizada" *ngFor="let e of realizadas">
+        <div class="e-date done">
+          <span class="e-day">{{ e.dataHora | date:'dd' }}</span>
+          <span class="e-month">{{ e.dataHora | date:'MMM' | uppercase }}</span>
+        </div>
+        <div class="e-body">
+          <div class="e-header">
+            <div class="avatar-sm">{{ initials(e.candidatoNome || '') }}</div>
+            <div>
+              <span class="e-name">{{ e.candidatoNome }}</span>
+              <span class="e-role">{{ e.vagaTitulo }}</span>
+            </div>
+          </div>
+          <div class="e-rating" *ngIf="e.nota">
+            <span class="dot" *ngFor="let s of stars(e.nota)" [class.filled]="s"></span>
+            <span class="nota-val">{{ e.nota }}/10</span>
+          </div>
+          <div class="e-feedback" *ngIf="e.feedback">{{ e.feedback }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

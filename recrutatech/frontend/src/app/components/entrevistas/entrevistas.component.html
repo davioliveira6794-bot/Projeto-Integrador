@@ -1,0 +1,43 @@
+<div class="page-header">
+  <h2>Entrevistas</h2>
+</div>
+
+<mat-card>
+  <mat-card-content>
+    <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+    <table mat-table [dataSource]="entrevistas" *ngIf="!loading">
+      <ng-container matColumnDef="candidato">
+        <th mat-header-cell *matHeaderCellDef>Candidato</th>
+        <td mat-cell *matCellDef="let e">{{ e.candidato?.nome }}</td>
+      </ng-container>
+      <ng-container matColumnDef="vaga">
+        <th mat-header-cell *matHeaderCellDef>Vaga</th>
+        <td mat-cell *matCellDef="let e">{{ e.vaga?.titulo }}</td>
+      </ng-container>
+      <ng-container matColumnDef="dataHora">
+        <th mat-header-cell *matHeaderCellDef>Data/Hora</th>
+        <td mat-cell *matCellDef="let e">{{ e.dataHora | date:'dd/MM/yyyy HH:mm' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef>Tipo</th>
+        <td mat-cell *matCellDef="let e">
+          <span class="badge inscrito">{{ e.tipo }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let e">
+          <span class="badge" [class]="e.status?.toLowerCase()">{{ e.status }}</span>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div class="empty-state" *ngIf="!loading && entrevistas.length === 0">
+      <mat-icon>event_available</mat-icon>
+      <p>Nenhuma entrevista agendada.</p>
+    </div>
+  </mat-card-content>
+</mat-card>

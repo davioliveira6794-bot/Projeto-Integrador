@@ -1,0 +1,101 @@
+<div *ngIf="data">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <p>Visão geral do recrutamento em tempo real</p>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid-4" style="margin-bottom: 28px">
+    <div class="card kpi-card">
+      <div class="kpi-icon blue"><span class="material-icons">people</span></div>
+      <div class="kpi-body">
+        <span class="kpi-val">{{ data.totalCandidatosAtivos }}</span>
+        <span class="kpi-lbl">Candidatos Ativos</span>
+      </div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-icon green"><span class="material-icons">work</span></div>
+      <div class="kpi-body">
+        <span class="kpi-val">{{ data.vagasAbertas }}</span>
+        <span class="kpi-lbl">Vagas Abertas</span>
+      </div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-icon orange"><span class="material-icons">schedule</span></div>
+      <div class="kpi-body">
+        <span class="kpi-val">{{ data.diasMediosContratacao }} dias</span>
+        <span class="kpi-lbl">Dias Médios</span>
+      </div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-icon purple"><span class="material-icons">event</span></div>
+      <div class="kpi-body">
+        <span class="kpi-val">{{ data.entrevistasHoje }}</span>
+        <span class="kpi-lbl">Entrevistas Hoje</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Funil + Entrevistas -->
+  <div class="row-two" style="margin-bottom: 28px">
+    <div class="card">
+      <h3 class="card-title">Funil de Recrutamento</h3>
+      <div class="funil-list">
+        <div class="funil-row" *ngFor="let entry of funilEntries">
+          <span class="funil-label">{{ statusLabel(entry[0]) }}</span>
+          <div class="funil-bar-wrap">
+            <div class="funil-bar" [style.width.%]="(entry[1] / maxFunil()) * 100"></div>
+          </div>
+          <span class="funil-count">{{ entry[1] }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Próximas Entrevistas</h3>
+      <div class="interview-list">
+        <div class="interview-item" *ngFor="let e of data.proximasEntrevistas">
+          <div class="i-time">{{ formatHour(e.dataHora) }}</div>
+          <div class="i-info">
+            <span class="i-name">{{ e.candidatoNome }}</span>
+            <span class="i-role">{{ e.vagaTitulo }}</span>
+          </div>
+          <span class="badge badge-info">{{ tipoLabel(e.tipo || '') }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Últimas Candidaturas -->
+  <div class="card">
+    <h3 class="card-title">Últimas Candidaturas</h3>
+    <table class="table">
+      <thead>
+        <tr><th>Candidato</th><th>Vaga</th><th>Status</th><th>Score IA</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of data.ultimasCandidaturas">
+          <td>
+            <div class="candidate-cell">
+              <div class="mini-avatar">{{ c.candidatoNome?.charAt(0) }}</div>
+              {{ c.candidatoNome }}
+            </div>
+          </td>
+          <td>{{ c.vagaTitulo }}</td>
+          <td><span class="badge" [ngClass]="'badge-' + statusBadge(c.status || '')">{{ statusLabel(c.status || '') }}</span></td>
+          <td>
+            <div class="score-bar" style="max-width: 140px">
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="c.scoreIA"></div></div>
+              <span class="bar-value">{{ c.scoreIA }}%</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-state">
+  <span class="material-icons spin">autorenew</span>
+  <p>Carregando dashboard...</p>
+</div>

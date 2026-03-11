@@ -1,0 +1,41 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="hero-content">
+      <div class="brand-badge">RecrutaTech</div>
+      <h1>Recrutamento<br><span>Inteligente</span><br>e Ágil</h1>
+      <p>Transforme seu processo seletivo com Inteligência Artificial, ATS integrado e People Analytics em tempo real.</p>
+      <div class="stats-row">
+        <div class="stat"><span class="num">5 dias</span><span class="lbl">Tempo médio</span></div>
+        <div class="stat"><span class="num">30%</span><span class="lbl">Redução de custo</span></div>
+        <div class="stat"><span class="num">92%</span><span class="lbl">Satisfação</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-logo">R</div>
+      <h2>Entrar na plataforma</h2>
+      <p class="login-sub">Acesse seu painel de recrutamento</p>
+
+      <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+      <form (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label class="form-label">E-mail</label>
+          <input class="form-control" type="email" [(ngModel)]="email" name="email"
+                 placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label class="form-label">Senha</label>
+          <input class="form-control" type="password" [(ngModel)]="senha" name="senha"
+                 placeholder="••••••••" required>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit" [disabled]="loading">
+          <span *ngIf="!loading">Entrar</span>
+          <span *ngIf="loading">Autenticando...</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

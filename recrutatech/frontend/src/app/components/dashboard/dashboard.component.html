@@ -1,0 +1,100 @@
+<!-- Dashboard Principal -->
+<div class="dashboard" *ngIf="!loading; else loadingTpl">
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon blue"><mat-icon>people</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.totalCandidatos }}</div>
+      <div class="kpi-label">Candidatos Ativos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green"><mat-icon>work</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.vagasAbertas }}</div>
+      <div class="kpi-label">Vagas Abertas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon orange"><mat-icon>schedule</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.diasMediosContratacao }} dias</div>
+      <div class="kpi-label">Tempo Médio de Contratação</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon purple"><mat-icon>savings</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.reducaoCusto }}%</div>
+      <div class="kpi-label">Redução de Custo</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon teal"><mat-icon>verified_user</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.taxaRetencao }}%</div>
+      <div class="kpi-label">Taxa de Retenção</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon pink"><mat-icon>sentiment_very_satisfied</mat-icon></div>
+      <div class="kpi-value">{{ kpis?.satisfacaoCandidatos }}%</div>
+      <div class="kpi-label">Satisfação dos Candidatos</div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="charts-row">
+    <mat-card class="chart-card big">
+      <mat-card-header>
+        <mat-card-title>Funil de Recrutamento</mat-card-title>
+        <mat-card-subtitle>Março 2026</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <canvas baseChart
+          [data]="funilChartData"
+          [options]="funilChartOptions"
+          type="bar">
+        </canvas>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart-card small">
+      <mat-card-header>
+        <mat-card-title>Canais de Sourcing</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <canvas baseChart
+          [data]="sourcingChartData"
+          [options]="sourcingChartOptions"
+          type="doughnut">
+        </canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Próximas Entrevistas -->
+  <mat-card class="upcoming-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon style="vertical-align: middle; margin-right: 8px">event</mat-icon>
+        Próximas Entrevistas
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="interview-list" *ngIf="kpis?.proximasEntrevistas?.length; else noEntrevistas">
+        <div class="interview-item" *ngFor="let e of kpis?.proximasEntrevistas">
+          <div class="interview-time">{{ e.dataHora | date:'HH:mm' }}</div>
+          <div class="interview-info">
+            <strong>{{ e.candidato?.nome }}</strong>
+            <span>{{ e.vaga?.titulo }}</span>
+          </div>
+          <span class="badge" [class]="e.tipo?.toLowerCase()">{{ e.tipo }}</span>
+        </div>
+      </div>
+      <ng-template #noEntrevistas>
+        <p class="empty-msg">Nenhuma entrevista agendada para hoje.</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading-container">
+    <mat-progress-bar mode="indeterminate" color="primary"></mat-progress-bar>
+    <p>Carregando dashboard...</p>
+  </div>
+</ng-template>

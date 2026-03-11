@@ -1,0 +1,20 @@
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.search-bar { position: relative; .search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:18px; } .form-control { padding-left: 40px; } }
+.cand-cell { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.cand-info { display: flex; flex-direction: column; }
+.cand-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.cand-email { font-size: 11px; color: var(--text-muted); }
+.hab-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.req-chip { padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 500; }
+.req-more { font-size: 11px; color: var(--text-muted); align-self: center; }
+.btn-sm { padding: 5px 8px; .material-icons { font-size: 16px; } }
+.empty-row { text-align: center; color: var(--text-muted); padding: 32px; }
+.text-muted { color: var(--text-muted); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 200; backdrop-filter: blur(3px); }
+.modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 680px; max-width: 95vw; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.modal-body { padding: 24px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--border); }
+.btn-close { background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; }
+.field { margin-bottom: 4px; }

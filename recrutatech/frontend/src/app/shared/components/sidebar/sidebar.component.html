@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-icon">R</span>
+    <span class="brand-name">RecrutaTech</span>
+  </div>
+
+  <nav class="nav">
+    <a *ngFor="let item of menuItems"
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       class="nav-item">
+      <span class="material-icons">{{ item.icon }}</span>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info" *ngIf="auth.getUser() as user">
+      <div class="user-avatar">{{ user.nome.charAt(0) }}</div>
+      <div class="user-meta">
+        <span class="user-name">{{ user.nome }}</span>
+        <span class="user-role">{{ user.role }}</span>
+      </div>
+    </div>
+    <button class="btn-logout" (click)="logout()">
+      <span class="material-icons">logout</span>
+    </button>
+  </div>
+</aside>

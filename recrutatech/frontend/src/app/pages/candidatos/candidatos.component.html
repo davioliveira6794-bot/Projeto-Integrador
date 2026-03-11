@@ -1,0 +1,90 @@
+<div class="page-header">
+  <div>
+    <h2>Candidatos</h2>
+    <p>{{ candidatos.length }} candidatos cadastrados</p>
+  </div>
+  <button class="btn btn-primary" (click)="abrirForm()">
+    <span class="material-icons">person_add</span> Novo Candidato
+  </button>
+</div>
+
+<div class="search-bar">
+  <span class="material-icons search-icon">search</span>
+  <input class="form-control" [(ngModel)]="search" placeholder="Buscar por nome, e-mail ou habilidade...">
+</div>
+
+<div class="card" style="margin-top: 16px">
+  <table class="table">
+    <thead>
+      <tr><th>Candidato</th><th>Localização</th><th>Habilidades</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of filtrados()">
+        <td>
+          <div class="cand-cell">
+            <div class="avatar">{{ initials(c.nome) }}</div>
+            <div class="cand-info">
+              <span class="cand-name">{{ c.nome }}</span>
+              <span class="cand-email">{{ c.email }}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span *ngIf="c.cidade">{{ c.cidade }} — {{ c.estado }}</span>
+          <span *ngIf="!c.cidade" class="text-muted">—</span>
+        </td>
+        <td>
+          <div class="hab-list">
+            <span class="req-chip" *ngFor="let h of (c.habilidades || []).slice(0,3)">{{ h }}</span>
+            <span class="req-more" *ngIf="(c.habilidades?.length || 0) > 3">+{{ (c.habilidades?.length||0)-3 }}</span>
+          </div>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-ghost btn-sm" (click)="abrirForm(c)"><span class="material-icons">edit</span></button>
+            <button class="btn btn-danger btn-sm" (click)="deletar(c.id!)"><span class="material-icons">delete</span></button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="filtrados().length === 0">
+        <td colspan="4" class="empty-row">Nenhum candidato encontrado.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm" (click)="showForm=false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ editando ? 'Editar Candidato' : 'Novo Candidato' }}</h3>
+      <button class="btn-close" (click)="showForm=false"><span class="material-icons">close</span></button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field"><label class="form-label">Nome *</label>
+          <input class="form-control" [(ngModel)]="form.nome" placeholder="Nome completo"></div>
+        <div class="field"><label class="form-label">E-mail *</label>
+          <input class="form-control" type="email" [(ngModel)]="form.email" placeholder="email@exemplo.com"></div>
+        <div class="field"><label class="form-label">Telefone</label>
+          <input class="form-control" [(ngModel)]="form.telefone" placeholder="(00) 00000-0000"></div>
+        <div class="field"><label class="form-label">LinkedIn</label>
+          <input class="form-control" [(ngModel)]="form.linkedin" placeholder="linkedin.com/in/..."></div>
+        <div class="field"><label class="form-label">Cidade</label>
+          <input class="form-control" [(ngModel)]="form.cidade" placeholder="Ex: São Paulo"></div>
+        <div class="field"><label class="form-label">Estado</label>
+          <input class="form-control" [(ngModel)]="form.estado" placeholder="Ex: SP"></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label class="form-label">Habilidades (separadas por vírgula)</label>
+        <input class="form-control" [ngModel]="habilidadesInput" (ngModelChange)="habilidadesInput=$event" placeholder="Java, Spring, Angular, PostgreSQL"></div>
+      <div class="field" style="margin-top:12px"><label class="form-label">Resumo Profissional</label>
+        <textarea class="form-control" [(ngModel)]="form.resumo" rows="3" placeholder="Breve descrição do perfil..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" (click)="showForm=false">Cancelar</button>
+      <button class="btn btn-primary" (click)="salvar()">
+        <span class="material-icons">save</span> {{ editando ? 'Salvar' : 'Cadastrar' }}
+      </button>
+    </div>
+  </div>
+</div>

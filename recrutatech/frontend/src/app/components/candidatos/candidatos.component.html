@@ -1,0 +1,131 @@
+<!-- Candidatos -->
+<div class="page-header">
+  <h2>Candidatos</h2>
+  <button mat-raised-button color="primary" (click)="abrirFormulario()">
+    <mat-icon>person_add</mat-icon> Novo Candidato
+  </button>
+</div>
+
+<!-- Formulário inline -->
+<mat-card class="form-card" *ngIf="showForm">
+  <mat-card-header>
+    <mat-card-title>{{ editando ? 'Editar' : 'Novo' }} Candidato</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome completo</mat-label>
+        <input matInput formControlName="nome" placeholder="Ex: Lucas Ferreira">
+        <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome obrigatório</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="email@exemplo.com">
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Email inválido</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Telefone</mat-label>
+        <input matInput formControlName="telefone" placeholder="(69) 99999-0000">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cargo Atual</mat-label>
+        <input matInput formControlName="cargoAtual" placeholder="Dev Backend Sr.">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Resumo / Perfil</mat-label>
+        <textarea matInput formControlName="resumo" rows="3" placeholder="Resumo do candidato..."></textarea>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="salvar()" [disabled]="form.invalid">
+      <mat-icon>save</mat-icon> Salvar
+    </button>
+    <button mat-stroked-button (click)="fecharFormulario()">Cancelar</button>
+  </mat-card-actions>
+</mat-card>
+
+<!-- Tabela -->
+<mat-card>
+  <mat-card-content>
+    <div *ngIf="loading" style="padding: 24px;">
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    </div>
+
+    <table mat-table [dataSource]="candidatos" *ngIf="!loading">
+
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef>Candidato</th>
+        <td mat-cell *matCellDef="let c">
+          <div class="cell-name">
+            <div class="avatar">{{ c.nome[0] }}</div>
+            <div>
+              <strong>{{ c.nome }}</strong>
+              <small>{{ c.email }}</small>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="cargo">
+        <th mat-header-cell *matHeaderCellDef>Cargo</th>
+        <td mat-cell *matCellDef="let c">{{ c.cargoAtual || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="score">
+        <th mat-header-cell *matHeaderCellDef>Score IA</th>
+        <td mat-cell *matCellDef="let c">
+          <div class="score-bar" *ngIf="c.scoreIa !== null && c.scoreIa !== undefined">
+            <span class="score-num">{{ c.scoreIa }}</span>
+            <mat-progress-bar [color]="getScoreColor(c.scoreIa)"
+                              mode="determinate"
+                              [value]="c.scoreIa">
+            </mat-progress-bar>
+          </div>
+          <span *ngIf="c.scoreIa === null || c.scoreIa === undefined">—</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let c">
+          <span class="badge" [class]="c.status?.toLowerCase()">{{ c.status }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let c">
+          <div class="table-actions">
+            <button mat-icon-button color="primary" matTooltip="Editar" (click)="abrirFormulario(c)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" matTooltip="Remover" (click)="deletar(c.id!)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div class="empty-state" *ngIf="!loading && candidatos.length === 0">
+      <mat-icon>people_outline</mat-icon>
+      <p>Nenhum candidato cadastrado ainda.</p>
+      <button mat-stroked-button (click)="abrirFormulario()">Adicionar Candidato</button>
+    </div>
+  </mat-card-content>
+</mat-card>

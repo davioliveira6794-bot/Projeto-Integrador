@@ -1,0 +1,11 @@
+<ng-container *ngIf="showLayout; else noLayout">
+  <div class="app-shell">
+    <app-sidebar></app-sidebar>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>
+<ng-template #noLayout>
+  <router-outlet></router-outlet>
+</ng-template>
