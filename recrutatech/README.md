@@ -2,7 +2,7 @@
 
 **Projeto Integrador | Técnico de Informática para Internet — SENAI Ariquemes 2026**
 
-Autores: Davi Oliveira Silva 
+Autore: Davi Oliveira Silva 
 
 ---
 
